@@ -178,6 +178,8 @@ phi_df$Stars <- ifelse(phi_df$Pval < 0.01, "**",
 phi_df$Label <- sprintf("%.3f%s", phi_df$PhiST_clean, phi_df$Stars)
 
 
+png("Phi_ST_heatmap_plot.png", width = 8, height = 6, units = "in", res = 300)
+
 # Plot the heatmap
 ggplot(phi_df, aes(x = Site2, y = Site1, fill = PhiST_clean)) +
   geom_tile(color = "white", linewidth = 1.2) +
@@ -203,20 +205,12 @@ ggplot(phi_df, aes(x = Site2, y = Site1, fill = PhiST_clean)) +
     plot.subtitle = element_text(hjust = 0.5, size = 10)
   )
 
+dev.off()
+
 # REMEMBER TO SAVE THE HEATMAP FOR YOUR REPORT
 ```
 
-### 7. Pairwise allele-frequency F_ST (adegenet + hierfstat)
-
-```{r pairwise-fst}
-gen <- DNAbin2genind(seqs)
-pop(gen) <- pops
-fst_matrix <- pairwise.WCfst(gen)
-print("Pairwise Weir & Cockerham F_ST:")
-print(round(fst_matrix, 4))
-```
-
-### 8. Prepare data for minimum-spanning haplotype network
+### 7. Prepare data for minimum-spanning haplotype network
 
 ```{r haplotype-network, fig.width=8, fig.height=6}
 haps <- haplotype(seqs)
@@ -230,6 +224,8 @@ ind_hap <- with(
 
 # Plot the TCS / Minimum Spanning haplotype network colored by collecting site (pegas)
 site_colors <- c("#E69F00", "#56B4E9", "#009E73") # Colorblind-friendly palette for 3 sites
+
+png("Haplotype_network_plot.png", width = 8, height = 6, units = "in", res = 300)
 plot(net,
      size = attr(net, "freq"),      # Circle size proportional to haplotype frequency
      pie = ind_hap,                 # Pie chart showing site proportions per haplotype
@@ -243,6 +239,8 @@ legend("topleft",
        fill = site_colors,
        bty = "n",
        title = "Collecting Site")
+
+dev.off()
 
 # REMEMBER TO SAVE THE HAPLOTYPE NETWORK FOR YOUR REPORT
 ```
