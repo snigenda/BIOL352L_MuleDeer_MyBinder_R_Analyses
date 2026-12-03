@@ -213,7 +213,7 @@ ind_hap <- with(
 
 print (haps)
 
-print (ind_haps)
+print (ind_hap)
 
 
 # Plot the TCS / Minimum Spanning haplotype network colored by collecting site (pegas)
