@@ -13,14 +13,6 @@ library(hierfstat)
 library(ggplot2)
 ```
 
-## Setting up your working directory
-
-No `setwd()` is needed in Binder. Keep this R Markdown file and the FASTA file together in the main folder of the GitHub repository.
-
-```{r working-directory}
-getwd()
-```
-
 ## Loading data into R and looking at your sequences
 
 ### 1. Load aligned FASTA file (11 sequences)
@@ -178,8 +170,6 @@ phi_df$Stars <- ifelse(phi_df$Pval < 0.01, "**",
 phi_df$Label <- sprintf("%.3f%s", phi_df$PhiST_clean, phi_df$Stars)
 
 
-png("Phi_ST_heatmap_plot.png", width = 8, height = 6, units = "in", res = 300)
-
 # Plot the heatmap
 ggplot(phi_df, aes(x = Site2, y = Site1, fill = PhiST_clean)) +
   geom_tile(color = "white", linewidth = 1.2) +
@@ -205,7 +195,6 @@ ggplot(phi_df, aes(x = Site2, y = Site1, fill = PhiST_clean)) +
     plot.subtitle = element_text(hjust = 0.5, size = 10)
   )
 
-dev.off()
 
 # REMEMBER TO SAVE THE HEATMAP FOR YOUR REPORT
 ```
@@ -225,7 +214,6 @@ ind_hap <- with(
 # Plot the TCS / Minimum Spanning haplotype network colored by collecting site (pegas)
 site_colors <- c("#E69F00", "#56B4E9", "#009E73") # Colorblind-friendly palette for 3 sites
 
-png("Haplotype_network_plot.png", width = 8, height = 6, units = "in", res = 300)
 plot(net,
      size = attr(net, "freq"),      # Circle size proportional to haplotype frequency
      pie = ind_hap,                 # Pie chart showing site proportions per haplotype
@@ -240,7 +228,6 @@ legend("topleft",
        bty = "n",
        title = "Collecting Site")
 
-dev.off()
 
 # REMEMBER TO SAVE THE HAPLOTYPE NETWORK FOR YOUR REPORT
 ```
