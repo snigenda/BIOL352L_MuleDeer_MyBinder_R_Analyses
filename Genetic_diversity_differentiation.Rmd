@@ -211,8 +211,13 @@ ind_hap <- with(
   table(hap = ind, pop = pops[values])
 )
 
+
+# This tells you how many unique sequences (i.e., haplotypes) were found among all the analyzed sequences.
+# It also shows the label of those unique haplotypes (e.g., I, II) and the number of individuals carrying that haplotype (e.g., 1,2,3) 
+# Finally, it also shows the length of the sequences that were analyzed.
 print (haps)
 
+# This shows you the number of individuals carrying a particular haplotype at each sampling site. 
 print (ind_hap)
 
 
