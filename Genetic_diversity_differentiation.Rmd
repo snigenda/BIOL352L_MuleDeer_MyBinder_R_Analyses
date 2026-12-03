@@ -211,6 +211,11 @@ ind_hap <- with(
   table(hap = ind, pop = pops[values])
 )
 
+print (haps)
+
+print (ind_haps)
+
+
 # Plot the TCS / Minimum Spanning haplotype network colored by collecting site (pegas)
 site_colors <- c("#E69F00", "#56B4E9", "#009E73") # Colorblind-friendly palette for 3 sites
 
